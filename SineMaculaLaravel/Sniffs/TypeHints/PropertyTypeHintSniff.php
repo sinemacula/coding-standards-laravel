@@ -22,16 +22,20 @@ final class PropertyTypeHintSniff implements Sniff
     public array $magicProperties = [
         // Console commands
         'signature', 'description', 'help', 'aliases', 'hidden',
+
         // Eloquent models
         'table', 'primaryKey', 'keyType', 'incrementing', 'timestamps', 'dateFormat',
         'with', 'withCount', 'perPage', 'fillable', 'guarded', 'visible', 'casts',
         'dates', 'appends', 'attributes', 'dispatchesEvents', 'touches', 'observables',
         'connection', 'escapeWhenCastingToString', 'snakeAttributes',
+
         // Factories, migrations and API resources
         'model', 'withinTransaction', 'wrap', 'collects',
+
         // Middleware and the HTTP/console kernels
         'except', 'proxies', 'headers', 'addHttpCookie', 'middleware', 'middlewareGroups',
         'middlewareAliases', 'middlewarePriority', 'routeMiddleware', 'commands', 'bootstrappers',
+
         // Service providers and the exception handler
         'bindings', 'singletons', 'defer', 'policies', 'listen', 'subscribe', 'observers',
         'namespace', 'dontReport', 'dontFlash', 'levels',

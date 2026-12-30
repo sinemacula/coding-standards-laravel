@@ -71,6 +71,18 @@ own `paths`.
 Do not set `level`. qlty's phpstan driver passes `--level=9` on the command line, which overrides the
 config file.
 
+PHPStan reads your dependencies, which a fresh checkout does not have. Install them before the analysis, with Composer
+from the plugin's own packages: add `composer/composer` to the plugin's package file and `package_filters`, then set:
+
+```toml
+[plugins.definitions.phpstan.drivers.lint]
+prepare_script = "COMPOSER_VENDOR_DIR=vendor ${linter}/vendor/bin/composer install --no-plugins --no-scripts --ignore-platform-req='ext-*'"
+```
+
+Qlty points `COMPOSER_VENDOR_DIR` at the plugin's sandbox, so set it back to `vendor`. `--no-plugins` stops a
+project's own `phpstan/extension-installer` from rewriting the sandbox's configuration. In an application, append
+`&& COMPOSER_VENDOR_DIR=vendor php artisan package:discover`, as Larastan boots it.
+
 ### PHP CS Fixer
 
 If Laravel-specific fixer rules are present, reference the Laravel factory from your
